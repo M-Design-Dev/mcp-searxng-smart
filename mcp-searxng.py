@@ -24,7 +24,7 @@ Security scope:
     required for untrusted or shared deployments. DEBUG logs may contain
     queries, URLs and extracted PDF text.
 
-Version: 1.0.0 (initial release candidate).
+Version: 1.0.0.
 Development baseline: Phase 6-F and public-fetch hardening (December 2026).
 """
 
