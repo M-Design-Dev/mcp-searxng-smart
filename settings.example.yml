@@ -1,0 +1,51 @@
+# Example for a dedicated, privately hosted SearXNG instance.
+# Copy to settings.yml or merge into your existing config, then restart.
+# Do not replace a production config without reviewing existing settings.
+# https://docs.searxng.org/admin/settings/settings.html
+#
+# Only retain search engines relevant to this MCP server. This profile
+# favors Japanese results; enable bing or brave for other use cases.
+# Availability depends on region, upstream restrictions and engine versions.
+
+use_default_settings:
+  engines:
+    keep_only:
+      - yahoo
+      - bing
+      - brave
+      - bing news
+      - brave.news
+
+general:
+  debug: false
+
+server:
+  # REQUIRED: replace this placeholder before starting SearXNG,
+  # or set a unique SEARXNG_SECRET in the SearXNG service environment.
+  secret_key: "REPLACE_WITH_A_UNIQUE_RANDOM_SECRET"
+  # Only for a private instance. Do not expose it to the public Internet.
+  limiter: false
+  image_proxy: true
+
+search:
+  default_lang: "ja"
+  formats:
+    - html
+    - json
+
+engines:
+  # General search (Japanese-oriented baseline).
+  - name: yahoo
+    disabled: false
+
+  # Optional general search engines; set disabled: false to try them.
+  - name: bing
+    disabled: true
+  - name: brave
+    disabled: true
+
+  # News search.
+  - name: bing news
+    disabled: false
+  - name: brave.news
+    disabled: false

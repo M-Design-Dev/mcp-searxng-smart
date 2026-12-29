@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "searxng-search": {
+      "command": "/absolute/path/to/venv/bin/python",
+      "args": [
+        "/absolute/path/to/mcp-searxng.py"
+      ],
+      "env": {
+        "SEARXNG_URL": "http://127.0.0.1:8888/search",
+        "MCP_LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
