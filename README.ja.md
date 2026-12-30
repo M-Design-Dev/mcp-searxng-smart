@@ -132,6 +132,7 @@ py -3.11 -m venv .venv
       "args": ["/path/to/mcp-searxng-smart/mcp-searxng.py"],
       "env": {
         "SEARXNG_URL": "http://127.0.0.1:8888/search",
+        "SEARXNG_LANGUAGE": "ja",
         "MCP_LOG_LEVEL": "INFO"
       }
     }
@@ -149,6 +150,7 @@ py -3.11 -m venv .venv
       "args": ["C:/mcp/mcp-searxng-smart/mcp-searxng.py"],
       "env": {
         "SEARXNG_URL": "http://127.0.0.1:8888/search",
+        "SEARXNG_LANGUAGE": "ja",
         "MCP_LOG_LEVEL": "INFO"
       }
     }
@@ -222,13 +224,20 @@ HTML、プレーンテキスト、テキストベースPDFをダウンロード�
 | 環境変数 | デフォルト | 説明 |
 |---|---|---|
 | `SEARXNG_URL` | `http://127.0.0.1:8888/search` | 完全な検索エンドポイント |
+| `SEARXNG_LANGUAGE` | 未指定 | 検索言語（例：`en`、`ja`、`en-US`）。未指定の場合はSearXNG側の設定に従う。 |
 | `MCP_LOG_LEVEL` | `INFO` | `DEBUG`、`INFO`、`WARNING`、`ERROR` |
 | `MCP_LOG_FILE` | 未指定 | 任意の永続ログファイル。親ディレクトリは事前に作成 |
 
 ログはstderrへ出力し、stdoutのMCP通信と分離しています。ファイルへのログ保存は任意です。INFOでは処理状況や件数を、DEBUGではツール引数、URL、PDF返却本文、詳細エラーなども記録します。ログは非公開で管理し、GitHubへコミットしないでください。
 
-現行版はSearXNGへの検索リクエストで `language=ja` を指定しており、SearXNG側のデフォルト言語設定に依存しません。英語などのキーワードも利用できますが、主に日本語検索向けの設定です。異なる言語に変更する場合は `execute_search()` 内の指定を変更してください。検索ごとの言語選択機能はまだ実装していません。
+検索言語は環境変数 `SEARXNG_LANGUAGE` で指定できるため、Pythonソースコードを変更する必要はありません。
 
+本READMEのMCP設定例では `ja`（日本語）を指定しています。
+英語を中心とした検索を行う場合は `en` に変更してください。
+環境変数を省略するか空文字列を指定した場合は、SearXNGインスタンス側の設定に従います。
+
+なお、検索言語とLLMの回答言語は独立しています。
+英語の情報源を検索し、日本語で回答を生成することも可能です。
 検索エンジン（必要に応じて商用APIエンジンも含む）はSearXNG側のエンジン仕様に従って設定します。本MCPサーバーは検索APIキーや課金を直接管理するものではありません。
 
 ## 取得時の安全対策と制限
