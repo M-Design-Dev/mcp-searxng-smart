@@ -83,13 +83,13 @@ Restart SearXNG after changing its settings. Verify its API from the machine tha
 **macOS / Linux**
 
 ```bash
-curl -fsS 'http://127.0.0.1:8888/search?q=Python&format=json&language=ja'
+curl -fsS 'http://127.0.0.1:8888/search?q=Python&format=json&language=en'
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-Invoke-RestMethod 'http://127.0.0.1:8888/search?q=Python&format=json&language=ja'
+Invoke-RestMethod 'http://127.0.0.1:8888/search?q=Python&format=json&language=en'
 ```
 
 The response should contain a JSON `results` field. Change the address and port to match your installation. See the [SearXNG settings documentation](https://docs.searxng.org/admin/settings/settings.html) for more information.
