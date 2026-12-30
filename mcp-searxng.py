@@ -12,10 +12,13 @@ source metadata, HTML section extraction and coordinate-based PDF row
 reconstruction. Returned text is bounded for smaller LLM contexts.
 
 Configuration:
-    SEARXNG_URL   Full SearXNG search endpoint (default: http://127.0.0.1:8888/search).
-    MCP_LOG_FILE  Optional path for a persistent diagnostic log.
-    MCP_LOG_LEVEL DEBUG, INFO (default), WARNING or ERROR.
-                  Logging always goes to stderr, never MCP protocol stdout.
+    SEARXNG_URL       Full SearXNG search endpoint
+                      (default: http://127.0.0.1:8888/search).
+    SEARXNG_LANGUAGE  Optional search language (e.g. ja, en, en-US).
+                      If unset, uses the SearXNG instance's default settings.
+    MCP_LOG_FILE      Optional path for a persistent diagnostic log.
+    MCP_LOG_LEVEL     DEBUG, INFO (default), WARNING or ERROR.
+                      Logging always goes to stderr, never MCP protocol stdout.
 
 Security scope:
     Intended for trusted local MCP hosts. Public-page fetching validates and
@@ -24,7 +27,7 @@ Security scope:
     required for untrusted or shared deployments. DEBUG logs may contain
     queries, URLs and extracted PDF text.
 
-Version: 1.0.0.
+Version: 1.1.0.
 Development baseline: Phase 6-F and public-fetch hardening (December 2026).
 """
 
@@ -60,6 +63,9 @@ from pdfminer.layout import (
 HOST = "127.0.0.1"
 PORT = 8888
 SEARXNG_URL = os.getenv("SEARXNG_URL") or f"http://{HOST}:{PORT}/search"
+
+# Language
+SEARXNG_LANGUAGE = os.getenv("SEARXNG_LANGUAGE", "").strip()
 
 # Search and response limits.
 MAX_PAGE_CHARS = 6000
@@ -368,9 +374,11 @@ async def execute_search(
     params = {
         "q": query,
         "format": "json",
-        "language": "ja",
         "categories": category
     }
+
+    if SEARXNG_LANGUAGE:
+        params["language"] = SEARXNG_LANGUAGE
 
     if time_range != "all":
         params["time_range"] = time_range
