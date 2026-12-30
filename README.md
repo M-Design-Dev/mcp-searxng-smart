@@ -132,6 +132,7 @@ Example for **macOS / Linux**:
       "args": ["/path/to/mcp-searxng-smart/mcp-searxng.py"],
       "env": {
         "SEARXNG_URL": "http://127.0.0.1:8888/search",
+        "SEARXNG_LANGUAGE": "en",
         "MCP_LOG_LEVEL": "INFO"
       }
     }
@@ -149,6 +150,7 @@ Example for **Windows** (forward slashes avoid JSON backslash escaping):
       "args": ["C:/mcp/mcp-searxng-smart/mcp-searxng.py"],
       "env": {
         "SEARXNG_URL": "http://127.0.0.1:8888/search",
+        "SEARXNG_LANGUAGE": "en",
         "MCP_LOG_LEVEL": "INFO"
       }
     }
@@ -220,6 +222,7 @@ Tool descriptions encourage the model to prefer primary sources, distinguish evi
 | Environment variable | Default | Description |
 |---|---|---|
 | `SEARXNG_URL` | `http://127.0.0.1:8888/search` | Full search endpoint |
+| `SEARXNG_LANGUAGE` | Unset | Search language (e.g. `en`, `ja`, `en-US`). If unset, uses the SearXNG instance's default settings. |
 | `MCP_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, or `ERROR` |
 | `MCP_LOG_FILE` | Unset | Optional persistent log file; its parent directory must exist |
 
