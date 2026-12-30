@@ -228,7 +228,18 @@ Tool descriptions encourage the model to prefer primary sources, distinguish evi
 
 Logs go to stderr so they do not interfere with stdout MCP protocol messages. File logging is opt-in. INFO reports operational details and counts; DEBUG includes tool arguments, full URLs, returned PDF text and detailed errors. Keep logs private, and do not commit them to GitHub.
 
-The search request currently sets `language=ja`, independently of the SearXNG default language. Keywords in other languages can be used, but the search profile is Japanese-oriented. Change the literal in `execute_search()` if you need a different language profile. Per-query language selection is not yet implemented.
+The search language can be configured using the
+`SEARXNG_LANGUAGE` environment variable without modifying
+the Python source code.
+
+The MCP configuration examples use `en` (English).
+For Japanese searches, set it to `ja`.
+If the variable is omitted or left empty, the search
+language is determined by the SearXNG instance's settings.
+
+The search language is independent of the LLM's response language.
+Search results in one language can be used to generate answers
+in another language.
 
 Search engines (including commercial API engines, if desired) are configured on the SearXNG side according to its engine documentation. This MCP server does not manage search API keys or billing directly.
 
