@@ -289,3 +289,11 @@ Localito Buddyは必須ではありません。stdio対応の他のMCPホスト�
 [MIT License](LICENSE)。Copyright (c) 2026 M-Design。
 
 このライセンスは本MCPサーバープロジェクトに適用されます。SearXNG本体、上流検索エンジン、Python依存ライブラリ、取得した第三者コンテンツには、それぞれのライセンスや利用条件が適用されます。本プロジェクトはSearXNG、LM Studio、上流検索エンジンの提供元とは独立したプロジェクトです。
+
+### ブランドおよびデザイン素材
+
+本プロジェクトのロゴ、アイコン、ソーシャルプレビュー画像は
+MITライセンスの適用対象外です。
+
+Copyright (c) 2026 M-Design. All rights reserved.
+
