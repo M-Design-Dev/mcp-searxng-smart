@@ -292,3 +292,10 @@ The tested development scenarios focused on Japanese-language searches, recent n
 [MIT License](LICENSE). Copyright (c) 2026 M-Design.
 
 This license applies to the MCP server project. SearXNG and its upstream engines, Python dependencies, and retrieved third-party content are subject to their respective licenses and terms. The project is independent of SearXNG, LM Studio, and the upstream search engine providers.
+
+### Branding and Artwork
+
+The project logo, icons, and social preview artwork are
+not covered by the MIT License.
+
+Copyright (c) 2026 M-Design. All rights reserved.
